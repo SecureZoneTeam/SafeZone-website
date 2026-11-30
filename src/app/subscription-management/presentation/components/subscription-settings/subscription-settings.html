@@ -101,5 +101,9 @@
         }
       </div>
     }
+
+    @if (subscriptionStore.usage()) {
+      <app-subscription-invoices />
+    }
   }
 </section>

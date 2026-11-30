@@ -1,0 +1,47 @@
+<section class="subscription-invoices">
+  <h3>{{ 'settings.invoices.title' | translate }}</h3>
+  <p class="subscription-invoices__hint">{{ 'settings.invoices.subtitle' | translate }}</p>
+
+  @if (invoiceStore.loading()) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  } @else if (invoiceStore.error(); as errorKey) {
+    <p class="ns-error" role="alert">{{ errorKey | translate }}</p>
+  } @else if (invoiceStore.invoices().length === 0) {
+    <p class="subscription-invoices__hint" role="status">{{ 'settings.invoices.empty' | translate }}</p>
+  } @else {
+    <div class="subscription-invoices__wrapper">
+      <table class="subscription-invoices__table">
+        <thead>
+          <tr>
+            <th scope="col">{{ 'settings.invoices.number' | translate }}</th>
+            <th scope="col">{{ 'settings.invoices.issuedAt' | translate }}</th>
+            <th scope="col">{{ 'settings.invoices.concept' | translate }}</th>
+            <th scope="col">{{ 'settings.invoices.period' | translate }}</th>
+            <th scope="col" class="subscription-invoices__amount">{{ 'settings.invoices.amount' | translate }}</th>
+            <th scope="col">{{ 'settings.invoices.status' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (invoice of invoiceStore.invoices(); track invoice.id) {
+            <tr>
+              <td>#{{ invoice.id }}</td>
+              <td>{{ invoice.issuedAt ? (invoice.issuedAt | date: 'mediumDate' : undefined : language.dateLocale()) : '—' }}</td>
+              <td>{{ ('settings.invoices.concepts.' + invoice.concept) | translate }}</td>
+              <td>
+                {{ invoice.periodStart ? (invoice.periodStart | date: 'shortDate' : undefined : language.dateLocale()) : '—' }}
+                –
+                {{ invoice.periodEnd ? (invoice.periodEnd | date: 'shortDate' : undefined : language.dateLocale()) : '—' }}
+              </td>
+              <td class="subscription-invoices__amount">
+                {{ invoice.amount | currency: invoice.currency : 'symbol' : '1.2-2' : language.dateLocale() }}
+              </td>
+              <td>
+                <span class="ns-chip ns-chip--info">{{ ('settings.invoices.statuses.' + invoice.status) | translate }}</span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

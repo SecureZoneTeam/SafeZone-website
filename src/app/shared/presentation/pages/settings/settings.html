@@ -15,6 +15,19 @@
       <span class="material-symbols-outlined ns-btn-icon" aria-hidden="true">person</span>
       {{ 'settings.tabs.profile' | translate }}
     </button>
+    @if (canSeeCompany()) {
+      <button
+        type="button"
+        role="tab"
+        class="settings-page__tab"
+        [class.settings-page__tab--active]="current() === 'company'"
+        [attr.aria-selected]="current() === 'company'"
+        (click)="open('company')"
+      >
+        <span class="material-symbols-outlined ns-btn-icon" aria-hidden="true">apartment</span>
+        {{ 'settings.tabs.company' | translate }}
+      </button>
+    }
     @if (canSeeSubscription()) {
       <button
         type="button"
@@ -32,6 +45,8 @@
 
   @if (current() === 'subscription') {
     <app-subscription-settings />
+  } @else if (current() === 'company') {
+    <app-company-settings />
   } @else {
     <app-profile-settings />
   }

@@ -11,7 +11,8 @@ export class CompanyAssembler implements BaseAssembler<Company, CompanyResponse>
       taxId: resource.taxId,
       contactEmail: resource.contactEmail,
       country: resource.country,
-      subscriptionId: resource.subscriptionId
+      subscriptionId: resource.subscriptionId,
+      createdAt: resource.createdAt ? new Date(resource.createdAt) : null
     });
   }
 

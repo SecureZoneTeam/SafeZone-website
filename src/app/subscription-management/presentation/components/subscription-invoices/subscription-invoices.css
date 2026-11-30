@@ -1,0 +1,38 @@
+.subscription-invoices {
+  margin-top: 32px;
+}
+
+.subscription-invoices__hint {
+  color: var(--ns-slate-500, #64748b);
+  font-size: 0.9rem;
+  margin-top: 0;
+}
+
+.subscription-invoices__wrapper {
+  overflow-x: auto;
+}
+
+.subscription-invoices__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.subscription-invoices__table th,
+.subscription-invoices__table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.subscription-invoices__table th {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ns-slate-500, #64748b);
+}
+
+.subscription-invoices__table .subscription-invoices__amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

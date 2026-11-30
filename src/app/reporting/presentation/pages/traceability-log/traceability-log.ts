@@ -15,10 +15,13 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../../../../shared/infrastructure/language.service';
 
 import { ReportingStore } from '../../../application/reporting.store';
+import { MonthlyReportPanel } from '../../components/monthly-report-panel/monthly-report-panel';
+import { IamStore } from '../../../../iam/application/iam.store';
+import { Permissions } from '../../../../iam/domain/model/permission';
 
 @Component({
   selector: 'app-traceability-log',
-  imports: [DatePipe, MatProgressBarModule, TranslatePipe],
+  imports: [DatePipe, MatProgressBarModule, TranslatePipe, MonthlyReportPanel],
   templateUrl: './traceability-log.html',
   styleUrl: './traceability-log.css',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -26,6 +29,7 @@ import { ReportingStore } from '../../../application/reporting.store';
 export class TraceabilityLog implements OnInit {
   protected readonly reportingStore = inject(ReportingStore);
   private readonly router = inject(Router);
+  private readonly iamStore = inject(IamStore);
   /** Gives the DatePipe the locale of the selected language. */
   protected readonly language = inject(LanguageService);
 
@@ -41,7 +45,11 @@ export class TraceabilityLog implements OnInit {
     { value: 'PHYSICAL_ACCESS', labelKey: 'traceability.types.PHYSICAL_ACCESS' },
     { value: 'NODE_DISCONNECTION', labelKey: 'traceability.types.NODE_DISCONNECTION' },
     { value: 'INVENTORY_MOVEMENT', labelKey: 'traceability.types.INVENTORY_MOVEMENT' },
-    { value: 'DISCREPANCY', labelKey: 'traceability.types.DISCREPANCY' }
+    { value: 'DISCREPANCY', labelKey: 'traceability.types.DISCREPANCY' },
+    { value: 'SECURITY_ALERT', labelKey: 'traceability.types.SECURITY_ALERT' },
+    { value: 'PRODUCT_CATALOG', labelKey: 'traceability.types.PRODUCT_CATALOG' },
+    { value: 'USER_MANAGEMENT', labelKey: 'traceability.types.USER_MANAGEMENT' },
+    { value: 'SENSOR_MANAGEMENT', labelKey: 'traceability.types.SENSOR_MANAGEMENT' }
   ];
 
   protected readonly filteredRecords = computed(() => {
@@ -76,6 +84,12 @@ export class TraceabilityLog implements OnInit {
 
   ngOnInit(): void {
     this.reportingStore.loadRecords();
+  }
+
+  /** The monthly report panel (T31) is shown to users who can view or generate reports. */
+  protected canSeeReports(): boolean {
+    return this.iamStore.hasPermission(Permissions.ReportsView)
+      || this.iamStore.hasPermission(Permissions.ReportsCreate);
   }
 
   protected toggleType(type: string, checked: boolean): void {

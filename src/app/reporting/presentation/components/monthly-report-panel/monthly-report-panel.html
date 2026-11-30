@@ -1,0 +1,80 @@
+<section class="monthly-report" [attr.aria-label]="'traceability.reports.title' | translate">
+  <span class="monthly-report__title">{{ 'traceability.reports.title' | translate }}</span>
+  <p class="monthly-report__hint">{{ 'traceability.reports.subtitle' | translate }}</p>
+
+  @if (canGenerate()) {
+    <label class="monthly-report__field">
+      <span>{{ 'traceability.reports.warehouse' | translate }}</span>
+      <select
+        [value]="selectedWarehouse()"
+        (change)="selectedWarehouse.set($any($event.target).value)"
+      >
+        <option value="">{{ 'traceability.reports.selectWarehouse' | translate }}</option>
+        @for (warehouse of warehouseStore.warehouses(); track warehouse.id) {
+          <option [value]="warehouse.id">{{ warehouse.name }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="monthly-report__field">
+      <span>{{ 'traceability.reports.month' | translate }}</span>
+      <input
+        type="month"
+        [max]="maxMonth"
+        [value]="selectedMonth()"
+        (change)="selectedMonth.set($any($event.target).value)"
+      />
+    </label>
+
+    <button
+      type="button"
+      class="monthly-report__button ns-has-icon"
+      [disabled]="busy() || !selectedWarehouse()"
+      (click)="generateAndDownload()"
+    >
+      <span class="material-symbols-outlined ns-btn-icon" aria-hidden="true">download</span>
+      {{ (busy() ? 'traceability.reports.generating' : 'traceability.reports.generate') | translate }}
+    </button>
+  }
+
+  @if (errorKey(); as key) {
+    <p class="ns-error" role="alert">{{ key | translate }}</p>
+  }
+
+  @if (lastReport(); as report) {
+    <div class="monthly-report__summary" role="status">
+      <strong>{{ report.warehouseName }}</strong>
+      <span>{{ report.description }}</span>
+      <span>
+        {{ 'traceability.reports.counts' | translate: {
+          discrepancies: report.discrepancyCount,
+          disconnections: report.disconnectionCount,
+          alerts: report.securityAlertCount } }}
+      </span>
+    </div>
+  }
+
+  @if (canView() && reportStore.generatedReports().length > 0) {
+    <span class="monthly-report__subtitle">{{ 'traceability.reports.previous' | translate }}</span>
+    <ul class="monthly-report__list">
+      @for (report of reportStore.generatedReports(); track report.id) {
+        <li>
+          <span>
+            {{ report.warehouseName }} ·
+            {{ report.periodStart ? (report.periodStart | date: 'MMM y' : 'UTC' : language.dateLocale()) : '—' }}
+            ({{ report.incidentCount }})
+          </span>
+          <button
+            type="button"
+            class="monthly-report__link"
+            [attr.aria-label]="'traceability.reports.download' | translate"
+            [title]="'traceability.reports.download' | translate"
+            (click)="download(report)"
+          >
+            <span class="material-symbols-outlined ns-btn-icon" aria-hidden="true">file_download</span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</section>

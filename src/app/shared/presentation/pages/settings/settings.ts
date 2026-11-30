@@ -6,13 +6,17 @@ import { IamStore } from '../../../../iam/application/iam.store';
 import { Permissions } from '../../../../iam/domain/model/permission';
 import { ProfileSettings } from '../../../../iam/presentation/components/profile-settings/profile-settings';
 import { SubscriptionSettings } from '../../../../subscription-management/presentation/components/subscription-settings/subscription-settings';
+import { CompanySettings } from '../../../../company-registration/presentation/components/company-settings/company-settings';
 
-type SettingsSection = 'profile' | 'subscription';
+type SettingsSection = 'profile' | 'company' | 'subscription';
 
-/** Settings: the profile of the signed-in user and, for the owner, the subscription of the organization. */
+/**
+ * Settings: the profile of the signed-in user, the legal data (RUC) of the organization and,
+ * for the owner, the subscription and its invoices.
+ */
 @Component({
   selector: 'app-settings',
-  imports: [TranslatePipe, ProfileSettings, SubscriptionSettings],
+  imports: [TranslatePipe, ProfileSettings, CompanySettings, SubscriptionSettings],
   templateUrl: './settings.html',
   styleUrl: './settings.css',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -25,7 +29,13 @@ export class Settings {
   readonly section = input<string | undefined>();
 
   protected current(): SettingsSection {
-    return this.section() === 'subscription' && this.canSeeSubscription() ? 'subscription' : 'profile';
+    if (this.section() === 'subscription' && this.canSeeSubscription()) return 'subscription';
+    if (this.section() === 'company' && this.canSeeCompany()) return 'company';
+    return 'profile';
+  }
+
+  protected canSeeCompany(): boolean {
+    return this.iamStore.hasPermission(Permissions.SettingsView);
   }
 
   protected canSeeSubscription(): boolean {

@@ -199,6 +199,14 @@ export const routes: Routes = [
       },
 
       {
+        path: 'alerts',
+        title: 'titles.alerts',
+        data: { permissions: [Permissions.AlertsView] },
+        loadComponent: () =>
+          import('./security-alerts/presentation/pages/security-alert-list/security-alert-list')
+            .then((m) => m.SecurityAlertList)
+      },
+      {
         path: 'subscription',
         title: 'titles.subscription',
         data: { permissions: [Permissions.SubscriptionsView] },

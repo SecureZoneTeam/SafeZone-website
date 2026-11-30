@@ -1,0 +1,334 @@
+<section class="alerts-page">
+
+  <header class="alerts-header">
+    <div class="alerts-header__title">
+      <span class="alerts-badge">
+        {{ 'securityAlerts.badge' | translate }}
+      </span>
+
+      <h1>{{ 'securityAlerts.title' | translate }}</h1>
+
+      <p>{{ 'securityAlerts.subtitle' | translate }}</p>
+    </div>
+  </header>
+
+  <!-- SUMMARY -->
+  <section class="alerts-summary" aria-label="Alert summary">
+
+    <article class="summary-card summary-card--open">
+      <span class="summary-card__icon material-symbols-outlined">notifications_active</span>
+      <div>
+        <span>{{ 'securityAlerts.summary.open' | translate }}</span>
+        <strong>{{ store.openCount() }}</strong>
+      </div>
+    </article>
+
+    <article class="summary-card summary-card--critical">
+      <span class="summary-card__icon material-symbols-outlined">priority_high</span>
+      <div>
+        <span>{{ 'securityAlerts.summary.critical' | translate }}</span>
+        <strong>{{ store.criticalCount() }}</strong>
+      </div>
+    </article>
+
+    <article class="summary-card summary-card--attended">
+      <span class="summary-card__icon material-symbols-outlined">task_alt</span>
+      <div>
+        <span>{{ 'securityAlerts.summary.attended' | translate }}</span>
+        <strong>{{ store.attendedCount() }}</strong>
+      </div>
+    </article>
+
+  </section>
+
+  <div class="alerts-layout">
+
+    <!-- ALERT LIST -->
+    <section class="alerts-panel">
+
+      <div class="alerts-panel__header">
+        <div>
+          <h2>{{ 'securityAlerts.list.title' | translate }}</h2>
+          <p>{{ 'securityAlerts.list.subtitle' | translate }}</p>
+        </div>
+
+        <button
+          type="button"
+          class="alerts-refresh"
+          (click)="applyFilters()"
+          [disabled]="store.loading()"
+          [attr.aria-label]="'securityAlerts.list.refresh' | translate">
+          <span class="material-symbols-outlined"
+                [class.alerts-spin]="store.loading()">refresh</span>
+        </button>
+      </div>
+
+      @if (store.loading()) {
+        <div class="alerts-loading">
+          <span class="alerts-spinner"></span>
+          {{ 'securityAlerts.list.loading' | translate }}
+        </div>
+      }
+
+      @if (store.error()) {
+        <div class="alerts-error" role="alert">
+          {{ store.error() | translate }}
+          <button type="button" (click)="applyFilters()">
+            {{ 'securityAlerts.list.retry' | translate }}
+          </button>
+        </div>
+      }
+
+      <div class="alerts-list">
+
+        @for (alert of visibleAlerts(); track alert.id) {
+          <article class="alert-item">
+
+            <div
+              class="alert-item__indicator"
+              [class.alert-item__indicator--critical]="alert.severity === 'CRITICAL'"
+              [class.alert-item__indicator--major]="alert.severity === 'MAJOR'"
+              [class.alert-item__indicator--minor]="alert.severity === 'MINOR'">
+            </div>
+
+            <div class="alert-item__body">
+
+              <div class="alert-item__main">
+
+                <div class="alert-item__labels">
+                  <span class="alert-type">
+                    {{ ('securityAlerts.types.' + alert.alertType) | translate }}
+                  </span>
+
+                  <span
+                    class="severity-chip"
+                    [class.severity-chip--critical]="alert.severity === 'CRITICAL'"
+                    [class.severity-chip--major]="alert.severity === 'MAJOR'"
+                    [class.severity-chip--minor]="alert.severity === 'MINOR'">
+                    {{ ('securityAlerts.severity.' + alert.severity) | translate }}
+                  </span>
+                </div>
+
+                <h3>{{ alert.message }}</h3>
+
+                <div class="alert-metadata">
+                  <span>
+                    <span class="material-symbols-outlined">warehouse</span>
+                    {{ 'securityAlerts.list.warehouse' | translate }} #{{ alert.warehouseId }}
+                  </span>
+
+                  @if (alert.zoneId !== null) {
+                    <span>
+                      <span class="material-symbols-outlined">location_on</span>
+                      {{ 'securityAlerts.list.zone' | translate }} #{{ alert.zoneId }}
+                    </span>
+                  }
+
+                  @if (alert.physicalEventId !== null) {
+                    <span>
+                      <span class="material-symbols-outlined">sensors</span>
+                      {{ 'securityAlerts.list.event' | translate }} #{{ alert.physicalEventId }}
+                    </span>
+                  }
+                </div>
+
+                @if (alert.justification) {
+                  <p class="alert-justification">
+                    {{ 'securityAlerts.list.justification' | translate }}:
+                    {{ alert.justification }}
+                  </p>
+                }
+
+              </div>
+
+              <div class="alert-item__side">
+
+                <span
+                  class="status-chip"
+                  [class.status-chip--open]="alert.status === 'OPEN'"
+                  [class.status-chip--reconciled]="alert.status === 'RECONCILED'"
+                  [class.status-chip--false]="alert.status === 'FALSE_ALARM'">
+                  {{ ('securityAlerts.status.' + alert.status) | translate }}
+                </span>
+
+                <time [attr.datetime]="alert.raisedAt">
+                  {{ alert.raisedAt | date:'short' : undefined : language.dateLocale() }}
+                </time>
+
+                @if (alert.status === 'OPEN') {
+                  <div class="alert-actions" *nsCan="'alerts.manage'">
+
+                    <button
+                      type="button"
+                      class="alert-action alert-action--reconcile"
+                      (click)="openAction(alert, 'reconcile')">
+                      <span class="material-symbols-outlined">fact_check</span>
+                      {{ 'securityAlerts.actions.reconcile' | translate }}
+                    </button>
+
+                    <button
+                      type="button"
+                      class="alert-action alert-action--false"
+                      (click)="openAction(alert, 'falseAlarm')">
+                      <span class="material-symbols-outlined">report_off</span>
+                      {{ 'securityAlerts.actions.falseAlarm' | translate }}
+                    </button>
+
+                  </div>
+                }
+
+              </div>
+
+            </div>
+          </article>
+        }
+
+        @if (!store.loading() && !store.error() && visibleAlerts().length === 0) {
+          <div class="alerts-empty">
+            <span class="material-symbols-outlined">notifications_none</span>
+            <h3>{{ 'securityAlerts.list.emptyTitle' | translate }}</h3>
+            <p>{{ 'securityAlerts.list.emptyDescription' | translate }}</p>
+          </div>
+        }
+
+      </div>
+    </section>
+
+    <!-- FILTERS -->
+    <aside class="alerts-filters">
+
+      <div class="alerts-filters__header">
+        <h2>{{ 'securityAlerts.filters.title' | translate }}</h2>
+
+        <button type="button" (click)="clearFilters()">
+          {{ 'securityAlerts.filters.clear' | translate }}
+        </button>
+      </div>
+
+      <label class="filter-field">
+        <span>{{ 'securityAlerts.filters.search' | translate }}</span>
+        <input
+          type="search"
+          [value]="search()"
+          (input)="search.set($any($event.target).value)"
+          [placeholder]="'securityAlerts.filters.searchPlaceholder' | translate">
+      </label>
+
+      <label class="filter-field">
+        <span>{{ 'securityAlerts.filters.status' | translate }}</span>
+        <select
+          [value]="status()"
+          (change)="status.set($any($event.target).value)">
+          <option value="">{{ 'securityAlerts.filters.allStatuses' | translate }}</option>
+          <option value="OPEN">{{ 'securityAlerts.status.OPEN' | translate }}</option>
+          <option value="RECONCILED">{{ 'securityAlerts.status.RECONCILED' | translate }}</option>
+          <option value="FALSE_ALARM">{{ 'securityAlerts.status.FALSE_ALARM' | translate }}</option>
+        </select>
+      </label>
+
+      <label class="filter-field">
+        <span>{{ 'securityAlerts.filters.severity' | translate }}</span>
+        <select
+          [value]="severity()"
+          (change)="severity.set($any($event.target).value)">
+          <option value="">{{ 'securityAlerts.filters.allSeverities' | translate }}</option>
+          <option value="CRITICAL">{{ 'securityAlerts.severity.CRITICAL' | translate }}</option>
+          <option value="MAJOR">{{ 'securityAlerts.severity.MAJOR' | translate }}</option>
+          <option value="MINOR">{{ 'securityAlerts.severity.MINOR' | translate }}</option>
+        </select>
+      </label>
+
+      <label class="filter-field">
+        <span>{{ 'securityAlerts.filters.warehouse' | translate }}</span>
+        <input
+          type="number"
+          min="1"
+          step="1"
+          [value]="warehouseId()"
+          (input)="warehouseId.set($any($event.target).value)"
+          [placeholder]="'securityAlerts.filters.warehousePlaceholder' | translate">
+      </label>
+
+      <button type="button" class="alerts-apply-button" (click)="applyFilters()">
+        <span class="material-symbols-outlined">filter_alt</span>
+        {{ 'securityAlerts.filters.apply' | translate }}
+      </button>
+
+    </aside>
+
+  </div>
+
+  <!-- ACTION DIALOG -->
+  @if (activeAction(); as action) {
+    <div class="alert-dialog-backdrop">
+      <section class="alert-dialog" role="dialog" aria-modal="true">
+
+        <div class="alert-dialog__header">
+          <div>
+            <span class="alerts-badge">{{ 'securityAlerts.dialog.badge' | translate }}</span>
+            <h2>{{ ('securityAlerts.actions.' + action.kind) | translate }}</h2>
+          </div>
+
+          <button
+            type="button"
+            class="alert-dialog__close"
+            (click)="closeAction()"
+            [disabled]="actionLoading()"
+            [attr.aria-label]="'securityAlerts.actions.cancel' | translate">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <p class="alert-dialog__message">{{ action.alert.message }}</p>
+
+        <label class="filter-field">
+          <span>
+            {{ 'securityAlerts.dialog.justification' | translate }}
+            @if (action.kind === 'falseAlarm') {
+              <em>*</em>
+            } @else {
+              <small>{{ 'securityAlerts.dialog.optional' | translate }}</small>
+            }
+          </span>
+
+          <textarea
+            rows="4"
+            maxlength="300"
+            [value]="justification()"
+            (input)="justification.set($any($event.target).value)"
+            [placeholder]="'securityAlerts.dialog.placeholder' | translate">
+          </textarea>
+
+          <small class="character-count">{{ justification().length }}/300</small>
+        </label>
+
+        @if (formError()) {
+          <p class="alerts-error" role="alert">{{ formError() | translate }}</p>
+        }
+
+        <div class="alert-dialog__actions">
+          <button
+            type="button"
+            class="dialog-button dialog-button--secondary"
+            (click)="closeAction()"
+            [disabled]="actionLoading()">
+            {{ 'securityAlerts.actions.cancel' | translate }}
+          </button>
+
+          <button
+            type="button"
+            class="dialog-button dialog-button--primary"
+            (click)="submitAction()"
+            [disabled]="actionLoading()">
+            @if (actionLoading()) {
+              <span class="alerts-spinner alerts-spinner--small"></span>
+            }
+            {{ 'securityAlerts.actions.confirm' | translate }}
+          </button>
+        </div>
+
+      </section>
+    </div>
+  }
+
+</section>

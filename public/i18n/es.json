@@ -332,7 +332,11 @@
       "PHYSICAL_ACCESS": "Acceso físico",
       "INVENTORY_MOVEMENT": "Movimiento de inventario",
       "DISCREPANCY": "Discrepancia física",
-      "NODE_DISCONNECTION": "Desconexión de sensor"
+      "NODE_DISCONNECTION": "Desconexión de sensor",
+      "SECURITY_ALERT": "Alerta de seguridad",
+      "PRODUCT_CATALOG": "Catálogo de productos",
+      "USER_MANAGEMENT": "Gestión de usuarios",
+      "SENSOR_MANAGEMENT": "Gestión de sensores"
     },
     "detail": {
       "back": "Volver a trazabilidad",
@@ -361,6 +365,24 @@
         "justificationRequired": "Escribe una justificación antes de continuar.",
         "justificationNotSaved": "La justificación está preparada, pero todavía no se guarda en el servidor.",
         "shrinkageNotSaved": "El reporte de merma requiere integrar un endpoint para guardar el incidente."
+      }
+    },
+    "reports": {
+      "title": "Reporte mensual de incidentes",
+      "subtitle": "Genera el resumen del mes de un almacén y descárgalo en CSV (Excel).",
+      "warehouse": "Almacén",
+      "selectWarehouse": "Selecciona un almacén",
+      "month": "Mes",
+      "generate": "Generar y descargar CSV",
+      "generating": "Generando...",
+      "counts": "Discrepancias: {{discrepancies}} · Desconexiones: {{disconnections}} · Alertas: {{alerts}}",
+      "previous": "Reportes generados",
+      "download": "Descargar CSV",
+      "errors": {
+        "load": "No se pudieron cargar los reportes.",
+        "required": "Selecciona un almacén y un mes.",
+        "invalid": "No se puede generar un reporte de un mes futuro o con datos inválidos.",
+        "warehouse": "El almacén no existe o no tienes acceso a él."
       }
     }
   },
@@ -747,7 +769,8 @@
     "checkout": "Resumen de pago",
     "notFound": "Página no encontrada",
     "accessDenied": "Acceso denegado",
-    "settings": "Configuración"
+    "settings": "Configuración",
+    "alerts": "Alertas de seguridad"
   },
   "language": {
     "en": "Inglés",
@@ -774,7 +797,8 @@
     "title": "Configuración",
     "tabs": {
       "profile": "Perfil",
-      "subscription": "Suscripción"
+      "subscription": "Suscripción",
+      "company": "Empresa"
     },
     "profile": {
       "title": "Perfil del administrador",
@@ -815,6 +839,120 @@
         "ACTIVE": "Activa",
         "CANCELLED": "Cancelada"
       }
+    },
+    "company": {
+      "title": "Datos de la empresa",
+      "subtitle": "Datos legales de tu organización usados en la facturación (RUC).",
+      "legalName": "Razón social",
+      "taxId": "RUC",
+      "taxIdHint": "11 dígitos validados con SUNAT (prefijo 10, 15, 16, 17 o 20).",
+      "taxIdInvalid": "RUC inválido: revisa los 11 dígitos y el dígito verificador.",
+      "contactEmail": "Correo de contacto",
+      "country": "País (código ISO, ej. PE)",
+      "registeredAt": "Registrada el",
+      "register": "Registrar empresa",
+      "saved": "Empresa registrada correctamente.",
+      "readOnly": "Los datos legales no se pueden modificar una vez registrados.",
+      "notRegistered": "Tu organización aún no registra su RUC. Complétalo para la facturación.",
+      "notRegisteredReadOnly": "La organización aún no registra su RUC. Solo el propietario puede registrarlo.",
+      "errors": {
+        "load": "No se pudieron cargar los datos de la empresa.",
+        "invalid": "Los datos no son válidos. Verifica el RUC y el correo.",
+        "conflict": "Ese RUC ya está registrado o tu organización ya tiene una empresa registrada.",
+        "forbidden": "No tienes permiso para registrar la empresa."
+      }
+    },
+    "invoices": {
+      "title": "Facturas",
+      "subtitle": "Comprobantes emitidos por la activación y los cambios de plan.",
+      "empty": "Aún no hay facturas emitidas.",
+      "number": "N.°",
+      "issuedAt": "Emisión",
+      "concept": "Concepto",
+      "period": "Periodo",
+      "amount": "Importe",
+      "status": "Estado",
+      "concepts": {
+        "ACTIVATION": "Activación de suscripción",
+        "PLAN_CHANGE": "Cambio de plan"
+      },
+      "statuses": {
+        "ISSUED": "Emitida"
+      },
+      "errors": {
+        "load": "No se pudieron cargar las facturas."
+      }
+    }
+  },
+  "securityAlerts": {
+    "badge": "CENTRO DE SEGURIDAD",
+    "title": "Alertas de seguridad",
+    "subtitle": "Supervisa y gestiona los eventos de seguridad de tus almacenes.",
+    "summary": {
+      "open": "Alertas abiertas",
+      "critical": "Críticas pendientes",
+      "attended": "Alertas atendidas"
+    },
+    "list": {
+      "title": "Registro de alertas",
+      "subtitle": "Eventos detectados por el sistema de seguridad.",
+      "loading": "Cargando alertas...",
+      "refresh": "Actualizar alertas",
+      "retry": "Reintentar",
+      "warehouse": "Almacén",
+      "zone": "Zona",
+      "event": "Evento",
+      "justification": "Justificación",
+      "emptyTitle": "No hay alertas para mostrar",
+      "emptyDescription": "No se encontraron alertas con los filtros seleccionados."
+    },
+    "filters": {
+      "title": "Filtros",
+      "clear": "Limpiar",
+      "search": "Buscar",
+      "searchPlaceholder": "Mensaje, tipo o ID...",
+      "status": "Estado",
+      "allStatuses": "Todos los estados",
+      "severity": "Severidad",
+      "allSeverities": "Todas las severidades",
+      "warehouse": "ID del almacén",
+      "warehousePlaceholder": "Ej. 1",
+      "apply": "Aplicar filtros"
+    },
+    "dialog": {
+      "badge": "GESTIÓN DE ALERTAS",
+      "justification": "Justificación",
+      "optional": "(opcional)",
+      "placeholder": "Describe brevemente el motivo..."
+    },
+    "actions": {
+      "reconcile": "Conciliar alerta",
+      "falseAlarm": "Marcar falsa alarma",
+      "cancel": "Cancelar",
+      "confirm": "Confirmar acción"
+    },
+    "validation": {
+      "justificationRequired": "La justificación es obligatoria para marcar una falsa alarma.",
+      "justificationTooLong": "La justificación no puede superar los 300 caracteres."
+    },
+    "errors": {
+      "load": "No se pudieron cargar las alertas. Verifica tu conexión e inténtalo nuevamente.",
+      "action": "No se pudo completar la acción. Verifica tus permisos e inténtalo nuevamente."
+    },
+    "status": {
+      "OPEN": "Abierta",
+      "RECONCILED": "Conciliada",
+      "FALSE_ALARM": "Falsa alarma"
+    },
+    "severity": {
+      "CRITICAL": "Crítica",
+      "MAJOR": "Importante",
+      "MINOR": "Menor"
+    },
+    "types": {
+      "DISCREPANCY": "Discrepancia",
+      "UNAUTHORIZED_ACCESS": "Acceso no autorizado",
+      "NODE_DISCONNECTION": "Nodo desconectado"
     }
   }
 }

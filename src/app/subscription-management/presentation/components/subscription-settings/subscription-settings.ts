@@ -7,15 +7,16 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { SubscriptionStore } from '../../../application/subscription.store';
 import { SubscriptionPlan } from '../../../domain/model/subscription-plan.entity';
 import { ResourceUsageResponse } from '../../../infrastructure/subscriptions-api.endpoint';
+import { SubscriptionInvoices } from '../subscription-invoices/subscription-invoices';
 
 /**
- * Settings > Subscription: current plan, price, dates, status, usage of each limited resource
- * and the plan change. Downgrades that do not fit the current usage are blocked (the backend
+ * Settings > Subscription: current plan, price, dates, status, usage of each limited resource,
+ * the plan change and the invoices issued (T28). Downgrades that do not fit the current usage are blocked (the backend
  * checks again); nothing is ever deleted to make a plan fit.
  */
 @Component({
   selector: 'app-subscription-settings',
-  imports: [MatProgressBarModule, TranslatePipe, DatePipe, RouterLink],
+  imports: [MatProgressBarModule, TranslatePipe, DatePipe, RouterLink, SubscriptionInvoices],
   templateUrl: './subscription-settings.html',
   styleUrl: './subscription-settings.css',
   changeDetection: ChangeDetectionStrategy.OnPush

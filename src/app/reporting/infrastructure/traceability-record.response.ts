@@ -1,16 +1,29 @@
 import { BaseResponse } from '../../shared/infrastructure/base-response';
 
 /**
- * Resource exposed by the NodeSecure RESTful API that backs the traceability log:
- * the StockMovementResource returned by GET /api/v1/stock-movements.
+ * Resource exposed by the NodeSecure RESTful API for the tamper-proof traceability log:
+ * the TraceabilityRecordResource returned by GET /api/v1/traceability-records.
  */
 export interface TraceabilityRecordResponse extends BaseResponse {
-  productId: number;
-  warehouseId: number;
-  /** ENTRY | EXIT | RECONCILIATION */
-  type: string;
-  quantity?: number;
-  performedBy: string | null;
+  companyId: number;
+  warehouseId: number | null;
+  zoneId: number | null;
+  /** PHYSICAL_ACCESS | NODE_DISCONNECTION | INVENTORY_MOVEMENT | DISCREPANCY | SECURITY_ALERT | ... */
+  recordType: string;
+  eventType: string;
+  entityType: string | null;
+  entityId: string | null;
+  actor: string | null;
+  description: string;
   occurredAt: string;
-  justification: string | null;
+  recordedAt: string;
+}
+
+/** Page wrapper returned by the traceability search endpoint. */
+export interface TraceabilityRecordPageResponse {
+  content: TraceabilityRecordResponse[];
+  page: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
 }

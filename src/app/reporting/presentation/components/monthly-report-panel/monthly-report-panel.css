@@ -1,0 +1,121 @@
+/* Matches the dark filters panel of the traceability log. */
+.monthly-report {
+  display: grid;
+  gap: 12px;
+  padding: 22px 0;
+}
+
+.monthly-report__title,
+.monthly-report__subtitle {
+  display: block;
+  color: rgba(226, 232, 240, 0.43);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.monthly-report__subtitle {
+  margin-top: 8px;
+}
+
+.monthly-report__hint {
+  margin: 0;
+  color: rgba(226, 232, 240, 0.55);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.monthly-report__field {
+  display: grid;
+  gap: 6px;
+  color: rgba(226, 232, 240, 0.65);
+  font-size: 11px;
+}
+
+.monthly-report__field select,
+.monthly-report__field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 5px;
+  background: #101b2e;
+  color: rgba(226, 232, 240, 0.85);
+  font-family: inherit;
+  font-size: 12px;
+  color-scheme: dark;
+}
+
+.monthly-report__field select:focus,
+.monthly-report__field input:focus {
+  outline: none;
+  border-color: rgba(59, 130, 246, 0.6);
+}
+
+.monthly-report__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 42px;
+  border: none;
+  border-radius: 5px;
+  background: #3b82f6;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.monthly-report__button:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.monthly-report__button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.monthly-report__summary {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 5px;
+  background: rgba(59, 130, 246, 0.12);
+  color: rgba(226, 232, 240, 0.85);
+  font-size: 11px;
+}
+
+.monthly-report__list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.monthly-report__list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: rgba(226, 232, 240, 0.7);
+  font-size: 11px;
+}
+
+.monthly-report__link {
+  display: inline-flex;
+  padding: 4px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #60a5fa;
+  cursor: pointer;
+}
+
+.monthly-report__link:hover {
+  background: rgba(59, 130, 246, 0.15);
+}

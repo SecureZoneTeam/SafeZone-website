@@ -1,0 +1,78 @@
+<section class="ns-card company-settings">
+  <h2>{{ 'settings.company.title' | translate }}</h2>
+  <p class="company-settings__hint">{{ 'settings.company.subtitle' | translate }}</p>
+
+  @if (companyStore.loading()) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  } @else if (companyStore.myCompany(); as company) {
+    <dl class="company-settings__summary">
+      <div>
+        <dt>{{ 'settings.company.legalName' | translate }}</dt>
+        <dd>{{ company.legalName }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'settings.company.taxId' | translate }}</dt>
+        <dd>{{ company.taxId }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'settings.company.contactEmail' | translate }}</dt>
+        <dd>{{ company.contactEmail }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'settings.company.country' | translate }}</dt>
+        <dd>{{ company.country }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'settings.company.registeredAt' | translate }}</dt>
+        <dd>{{ company.createdAt ? (company.createdAt | date: 'mediumDate') : '—' }}</dd>
+      </div>
+    </dl>
+    @if (state() === 'saved') {
+      <p class="company-settings__ok" role="status">{{ 'settings.company.saved' | translate }}</p>
+    }
+    <p class="company-settings__hint">{{ 'settings.company.readOnly' | translate }}</p>
+  } @else if (companyStore.error(); as loadError) {
+    <p class="ns-error" role="alert">{{ loadError | translate }}</p>
+  } @else if (canManage()) {
+    <p class="company-settings__empty">{{ 'settings.company.notRegistered' | translate }}</p>
+
+    <form [formGroup]="form" (ngSubmit)="register()" class="company-settings__form">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'settings.company.legalName' | translate }}</mat-label>
+        <input matInput formControlName="legalName" autocomplete="organization" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'settings.company.taxId' | translate }}</mat-label>
+        <input matInput formControlName="taxId" inputmode="numeric" maxlength="11" />
+        <mat-hint>{{ 'settings.company.taxIdHint' | translate }}</mat-hint>
+        @if (form.controls.taxId.hasError('pattern') || form.controls.taxId.hasError('ruc')) {
+          <mat-error>{{ 'settings.company.taxIdInvalid' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'settings.company.contactEmail' | translate }}</mat-label>
+        <input matInput type="email" formControlName="contactEmail" autocomplete="email" />
+        @if (form.controls.contactEmail.hasError('email')) {
+          <mat-error>{{ 'settings.profile.emailInvalid' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'settings.company.country' | translate }}</mat-label>
+        <input matInput formControlName="country" maxlength="2" />
+      </mat-form-field>
+
+      @if (errorKey(); as key) {
+        <p class="ns-error" role="alert">{{ key | translate }}</p>
+      }
+
+      <button type="submit" class="ns-button ns-button--primary" [disabled]="state() === 'saving'">
+        {{ (state() === 'saving' ? 'shared.actions.saving' : 'settings.company.register') | translate }}
+      </button>
+    </form>
+  } @else {
+    <p class="company-settings__empty">{{ 'settings.company.notRegisteredReadOnly' | translate }}</p>
+  }
+</section>

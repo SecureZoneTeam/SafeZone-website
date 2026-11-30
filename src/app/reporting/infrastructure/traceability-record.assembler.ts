@@ -5,28 +5,28 @@ import {
 } from '../domain/model/traceability-record.entity';
 import { TraceabilityRecordResponse } from './traceability-record.response';
 
-/** Maps backend stock-movement types to traceability record types. */
-function toRecordType(movementType: string): TraceabilityRecordType {
-  return (movementType ?? '').toUpperCase() === 'RECONCILIATION'
-    ? TraceabilityRecordType.Discrepancy
-    : TraceabilityRecordType.InventoryMovement;
+const knownRecordTypes = new Set<string>(Object.values(TraceabilityRecordType));
+
+/** Normalizes the backend record type; unknown values fall back to a physical access entry. */
+function toRecordType(recordType: string): TraceabilityRecordType {
+  const normalized = (recordType ?? '').toUpperCase();
+  return knownRecordTypes.has(normalized)
+    ? (normalized as TraceabilityRecordType)
+    : TraceabilityRecordType.PhysicalAccess;
 }
 
-/** Translates stock-movement resources into TraceabilityRecord entities (read-only log). */
+/** Translates traceability-record resources into TraceabilityRecord entities (read-only log). */
 export class TraceabilityRecordAssembler
   implements BaseAssembler<TraceabilityRecord, TraceabilityRecordResponse>
 {
   toEntityFromResource(resource: TraceabilityRecordResponse): TraceabilityRecord {
-    const movementType = (resource.type ?? '').toUpperCase();
-    const quantity = resource.quantity != null ? ` x${resource.quantity}` : '';
-    const summary = `${movementType} · #${resource.productId}${quantity}`;
     return new TraceabilityRecord({
       id: resource.id,
-      warehouseId: resource.warehouseId,
-      zoneId: '-', // stock movements are not tied to a zone
-      recordType: toRecordType(movementType),
-      actor: resource.performedBy || 'SYSTEM',
-      description: resource.justification ? `${summary} — ${resource.justification}` : summary,
+      warehouseId: resource.warehouseId ?? '-',
+      zoneId: resource.zoneId ?? '-',
+      recordType: toRecordType(resource.recordType),
+      actor: resource.actor || 'SYSTEM',
+      description: resource.description,
       occurredAt: new Date(resource.occurredAt)
     });
   }
@@ -37,14 +37,21 @@ export class TraceabilityRecordAssembler
 
   /** The traceability log is read-only; kept only to satisfy BaseAssembler. */
   toResourceFromEntity(entity: TraceabilityRecord): TraceabilityRecordResponse {
+    const toNumberOrNull = (value: number | string) =>
+      typeof value === 'number' ? value : Number.isNaN(Number(value)) ? null : Number(value);
     return {
       id: entity.id,
-      productId: 0,
-      warehouseId: Number(entity.warehouseId),
-      type: entity.recordType === TraceabilityRecordType.Discrepancy ? 'RECONCILIATION' : 'ENTRY',
-      performedBy: entity.actor,
+      companyId: 0,
+      warehouseId: toNumberOrNull(entity.warehouseId),
+      zoneId: toNumberOrNull(entity.zoneId),
+      recordType: entity.recordType,
+      eventType: entity.recordType,
+      entityType: null,
+      entityId: null,
+      actor: entity.actor,
+      description: entity.description,
       occurredAt: entity.occurredAt.toISOString(),
-      justification: entity.description
+      recordedAt: entity.occurredAt.toISOString()
     };
   }
 }

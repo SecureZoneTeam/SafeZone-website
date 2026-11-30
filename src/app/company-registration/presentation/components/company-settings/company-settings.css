@@ -1,0 +1,38 @@
+.company-settings__hint,
+.company-settings__empty {
+  color: var(--ns-slate-500, #64748b);
+  margin-top: 0;
+}
+
+.company-settings__summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 0 0 12px;
+}
+
+.company-settings__summary dt {
+  font-size: 0.8rem;
+  color: var(--ns-slate-500, #64748b);
+}
+
+.company-settings__summary dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.company-settings__form {
+  display: grid;
+  gap: 8px;
+  max-width: 520px;
+}
+
+.company-settings__form button {
+  justify-self: start;
+}
+
+.company-settings__ok {
+  color: #1d5c3b;
+  font-weight: 600;
+}

@@ -332,7 +332,11 @@
       "PHYSICAL_ACCESS": "Physical access",
       "INVENTORY_MOVEMENT": "Inventory movement",
       "DISCREPANCY": "Physical discrepancy",
-      "NODE_DISCONNECTION": "Sensor disconnection"
+      "NODE_DISCONNECTION": "Sensor disconnection",
+      "SECURITY_ALERT": "Security alert",
+      "PRODUCT_CATALOG": "Product catalog",
+      "USER_MANAGEMENT": "User management",
+      "SENSOR_MANAGEMENT": "Sensor management"
     },
     "detail": {
       "back": "Back to traceability",
@@ -361,6 +365,24 @@
         "justificationRequired": "Write a justification before continuing.",
         "justificationNotSaved": "The justification is ready, but it is not saved on the server yet.",
         "shrinkageNotSaved": "Reporting shrinkage requires an endpoint to save the incident."
+      }
+    },
+    "reports": {
+      "title": "Monthly incident report",
+      "subtitle": "Generate the monthly summary of a warehouse and download it as CSV (Excel).",
+      "warehouse": "Warehouse",
+      "selectWarehouse": "Select a warehouse",
+      "month": "Month",
+      "generate": "Generate and download CSV",
+      "generating": "Generating...",
+      "counts": "Discrepancies: {{discrepancies}} · Disconnections: {{disconnections}} · Alerts: {{alerts}}",
+      "previous": "Generated reports",
+      "download": "Download CSV",
+      "errors": {
+        "load": "Reports could not be loaded.",
+        "required": "Select a warehouse and a month.",
+        "invalid": "A report cannot be generated for a future month or with invalid data.",
+        "warehouse": "The warehouse does not exist or you have no access to it."
       }
     }
   },
@@ -747,7 +769,8 @@
     "checkout": "Payment Summary",
     "notFound": "Page not found",
     "accessDenied": "Access denied",
-    "settings": "Settings"
+    "settings": "Settings",
+    "alerts": "Security Alerts"
   },
   "language": {
     "en": "English",
@@ -774,7 +797,8 @@
     "title": "Settings",
     "tabs": {
       "profile": "Profile",
-      "subscription": "Subscription"
+      "subscription": "Subscription",
+      "company": "Company"
     },
     "profile": {
       "title": "Administrator profile",
@@ -815,6 +839,120 @@
         "ACTIVE": "Active",
         "CANCELLED": "Cancelled"
       }
+    },
+    "company": {
+      "title": "Company data",
+      "subtitle": "Legal data of your organization used for invoicing (RUC).",
+      "legalName": "Legal name",
+      "taxId": "RUC (tax ID)",
+      "taxIdHint": "11 digits validated with SUNAT (prefix 10, 15, 16, 17 or 20).",
+      "taxIdInvalid": "Invalid RUC: check the 11 digits and the check digit.",
+      "contactEmail": "Contact email",
+      "country": "Country (ISO code, e.g. PE)",
+      "registeredAt": "Registered on",
+      "register": "Register company",
+      "saved": "Company registered successfully.",
+      "readOnly": "Legal data cannot be changed once registered.",
+      "notRegistered": "Your organization has not registered its RUC yet. Complete it for invoicing.",
+      "notRegisteredReadOnly": "The organization has not registered its RUC yet. Only the owner can register it.",
+      "errors": {
+        "load": "Company data could not be loaded.",
+        "invalid": "The data is not valid. Check the RUC and the email.",
+        "conflict": "That RUC is already registered or your organization already has a company.",
+        "forbidden": "You are not allowed to register the company."
+      }
+    },
+    "invoices": {
+      "title": "Invoices",
+      "subtitle": "Invoices issued for the activation and plan changes.",
+      "empty": "No invoices have been issued yet.",
+      "number": "No.",
+      "issuedAt": "Issued",
+      "concept": "Concept",
+      "period": "Period",
+      "amount": "Amount",
+      "status": "Status",
+      "concepts": {
+        "ACTIVATION": "Subscription activation",
+        "PLAN_CHANGE": "Plan change"
+      },
+      "statuses": {
+        "ISSUED": "Issued"
+      },
+      "errors": {
+        "load": "Invoices could not be loaded."
+      }
+    }
+  },
+  "securityAlerts": {
+    "badge": "SECURITY CENTER",
+    "title": "Security Alerts",
+    "subtitle": "Monitor and manage security events across your warehouses.",
+    "summary": {
+      "open": "Open alerts",
+      "critical": "Pending critical",
+      "attended": "Attended alerts"
+    },
+    "list": {
+      "title": "Alert register",
+      "subtitle": "Events detected by the security system.",
+      "loading": "Loading alerts...",
+      "refresh": "Refresh alerts",
+      "retry": "Retry",
+      "warehouse": "Warehouse",
+      "zone": "Zone",
+      "event": "Event",
+      "justification": "Justification",
+      "emptyTitle": "No alerts to display",
+      "emptyDescription": "No alerts were found with the selected filters."
+    },
+    "filters": {
+      "title": "Filters",
+      "clear": "Clear",
+      "search": "Search",
+      "searchPlaceholder": "Message, type or ID...",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "severity": "Severity",
+      "allSeverities": "All severities",
+      "warehouse": "Warehouse ID",
+      "warehousePlaceholder": "e.g. 1",
+      "apply": "Apply filters"
+    },
+    "dialog": {
+      "badge": "ALERT MANAGEMENT",
+      "justification": "Justification",
+      "optional": "(optional)",
+      "placeholder": "Briefly describe the reason..."
+    },
+    "actions": {
+      "reconcile": "Reconcile alert",
+      "falseAlarm": "Mark as false alarm",
+      "cancel": "Cancel",
+      "confirm": "Confirm action"
+    },
+    "validation": {
+      "justificationRequired": "Justification is required to mark a false alarm.",
+      "justificationTooLong": "Justification cannot exceed 300 characters."
+    },
+    "errors": {
+      "load": "Could not load alerts. Check your connection and try again.",
+      "action": "The action could not be completed. Check your permissions and try again."
+    },
+    "status": {
+      "OPEN": "Open",
+      "RECONCILED": "Reconciled",
+      "FALSE_ALARM": "False alarm"
+    },
+    "severity": {
+      "CRITICAL": "Critical",
+      "MAJOR": "Major",
+      "MINOR": "Minor"
+    },
+    "types": {
+      "DISCREPANCY": "Discrepancy",
+      "UNAUTHORIZED_ACCESS": "Unauthorized access",
+      "NODE_DISCONNECTION": "Node disconnected"
     }
   }
 }

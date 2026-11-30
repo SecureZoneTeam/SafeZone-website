@@ -5,7 +5,11 @@ export enum TraceabilityRecordType {
   PhysicalAccess = 'PHYSICAL_ACCESS',
   InventoryMovement = 'INVENTORY_MOVEMENT',
   Discrepancy = 'DISCREPANCY',
-  NodeDisconnection = 'NODE_DISCONNECTION'
+  NodeDisconnection = 'NODE_DISCONNECTION',
+  SecurityAlert = 'SECURITY_ALERT',
+  ProductCatalog = 'PRODUCT_CATALOG',
+  UserManagement = 'USER_MANAGEMENT',
+  SensorManagement = 'SENSOR_MANAGEMENT'
 }
 
 /** TraceabilityRecord aggregate root of the Reporting bounded context. */

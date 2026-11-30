@@ -70,6 +70,16 @@
         </span>
       </a>
 
+      <!-- SECURITY ALERTS -->
+      <a
+        *nsCan="'alerts.view'"
+        routerLink="/alerts"
+        routerLinkActive="app-sidebar__item--active"
+        class="app-sidebar__item"
+      >
+        <span class="material-symbols-outlined">notifications_active</span>
+        <span>{{ 'nav.alerts' | translate }}</span>
+      </a>
       <!-- TEAM -->
       <a
         *nsCan="'users.view'"
@@ -184,6 +194,7 @@
   </nav>
 
   <mat-menu #moreMenu="matMenu" class="app-bottom-more-menu">
+    <a *nsCan="'alerts.view'" mat-menu-item routerLink="/alerts"><mat-icon>notifications_active</mat-icon><span>{{ 'nav.alerts' | translate }}</span></a>
     <a *nsCan="'iot.devices.view'" mat-menu-item routerLink="/devices"><mat-icon>sensors</mat-icon><span>{{ 'nav.devices' | translate }}</span></a>
     <a *nsCan="'users.view'" mat-menu-item routerLink="/team"><mat-icon>group</mat-icon><span>{{ 'nav.team' | translate }}</span></a>
     <a *nsCan="'subscriptions.view'" mat-menu-item routerLink="/subscription"><mat-icon>credit_card</mat-icon><span>{{ 'nav.subscription' | translate }}</span></a>
