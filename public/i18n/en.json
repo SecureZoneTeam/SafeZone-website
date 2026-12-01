@@ -703,9 +703,14 @@
       "countedStock": "Physical stock counted",
       "difference": "Difference",
       "justification": "Justification",
-      "confirm": "Save reconciliation",
+      "confirm": "Confirm reconciliation",
       "traceabilityPrompt": "Compare the system balance with a new physical count.",
-      "open": "Start reconciliation"
+      "open": "Start reconciliation",
+      "success": "Reconciliation saved. Stock was updated.",
+      "errors": {
+        "invalid": "The backend rejected the data: check the counted stock and the justification (at least 10 characters).",
+        "notFound": "The product or warehouse does not exist or you have no access to it."
+      }
     },
     "categories": {
       "NETWORKING": "Networking",

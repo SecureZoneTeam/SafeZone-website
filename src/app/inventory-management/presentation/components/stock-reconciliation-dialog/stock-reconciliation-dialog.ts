@@ -9,6 +9,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { finalize } from 'rxjs';
 
 import { IamStore } from '../../../../iam/application/iam.store';
 import { WarehouseStore } from '../../../../warehouse-management/application/warehouse.store';
@@ -57,6 +58,8 @@ export class StockReconciliationDialog implements OnInit {
     this.data.productId === undefined ? '0' : String(this.data.productId)
   );
   protected readonly countedStockValue = signal(0);
+  /** True while the reconciliation request is in flight: blocks duplicate submissions. */
+  protected readonly submitting = signal(false);
   protected readonly form = this.formBuilder.nonNullable.group({
     productId: [this.data.productId === undefined ? 0 : Number(this.data.productId), Validators.min(1)],
     warehouseId: [this.data.warehouseId === undefined ? 0 : Number(this.data.warehouseId), Validators.min(1)],
@@ -69,6 +72,14 @@ export class StockReconciliationDialog implements OnInit {
     return this.inventoryStore.products().find(
       (product) => String(product.id) === String(productId)
     ) ?? null;
+  });
+
+  /** Name of a preselected warehouse (the id is shown until the warehouses are loaded). */
+  protected readonly preselectedWarehouseName = computed(() => {
+    const warehouseId = this.data.warehouseId;
+    return this.warehouseStore.warehouses().find(
+      (warehouse) => String(warehouse.id) === String(warehouseId)
+    )?.name ?? String(warehouseId);
   });
 
   protected readonly stockDifference = computed(() =>
@@ -107,11 +118,14 @@ export class StockReconciliationDialog implements OnInit {
   }
 
   protected close(): void {
+    if (this.submitting()) {
+      return;
+    }
     this.dialogRef.close();
   }
 
   protected submit(): void {
-    if (!this.canReconcile()) {
+    if (this.submitting() || !this.canReconcile()) {
       return;
     }
     if (this.form.invalid || !this.selectedProduct()) {
@@ -120,16 +134,39 @@ export class StockReconciliationDialog implements OnInit {
     }
 
     const value = this.form.getRawValue();
+    this.submitting.set(true);
     this.inventoryStore.reconcile(
       value.productId,
       value.warehouseId,
       value.countedStock,
       value.justification
-    ).subscribe({
-      next: () => this.dialogRef.close(true),
+    ).pipe(finalize(() => this.submitting.set(false))).subscribe({
+      next: () => {
+        this.snackBar.open(this.translate.instant('inventory.reconciliation.success'), undefined, {
+          duration: 4000
+        });
+        this.dialogRef.close(true);
+      },
       error: (error: Error) => {
-        this.snackBar.open(this.translate.instant(error.message), undefined, { duration: 4500 });
+        this.snackBar.open(this.translate.instant(this.errorKey(error)), undefined, { duration: 5000 });
       }
     });
+  }
+
+  /**
+   * Validation errors of the store already carry a translation key; HTTP errors of the API
+   * ("NodeSecure API returned status 403.") are turned into an understandable message.
+   */
+  private errorKey(error: Error): string {
+    const status = /status (\d{3})/.exec(error.message)?.[1];
+    if (error.message.includes('unreachable')) return 'shared.http.unreachable';
+    switch (status) {
+      case undefined: return error.message;
+      case '400': return 'inventory.reconciliation.errors.invalid';
+      case '401':
+      case '403': return 'inventory.errors.unauthorized';
+      case '404': return 'inventory.reconciliation.errors.notFound';
+      default: return 'shared.http.serverError';
+    }
   }
 }

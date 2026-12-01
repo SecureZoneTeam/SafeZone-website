@@ -17,4 +17,19 @@
 .reconciliation-difference--negative strong { color: #fda4af; }
 .reconciliation-permission, .reconciliation-error { padding: 10px 12px; border-radius: 8px; color: #fecaca; background: rgba(127, 29, 29, .18); font-size: 12px; }
 .reconciliation-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 8px; }
+/* The app uses a light Material theme while this dialog is dark: without these tokens a disabled
+   flat button is drawn with 12% black on #111e32 and becomes invisible. */
+.reconciliation-cancel {
+  --mat-button-text-label-text-color: #c7d5e8;
+  --mat-button-text-disabled-label-text-color: rgba(199, 213, 232, .45);
+}
+.reconciliation-confirm {
+  --mat-button-filled-container-color: #3b82f6;
+  --mat-button-filled-label-text-color: #ffffff;
+  --mat-button-filled-disabled-container-color: rgba(59, 130, 246, .22);
+  --mat-button-filled-disabled-label-text-color: rgba(226, 232, 240, .6);
+  font-weight: 700;
+}
+.reconciliation-confirm:not(:disabled):hover { --mat-button-filled-container-color: #2563eb; }
+.reconciliation-confirm:disabled { cursor: not-allowed; pointer-events: auto; }
 @media (max-width: 560px) { :host { padding: 18px; } .reconciliation-actions { flex-direction: column-reverse; } .reconciliation-actions > * { width: 100%; } }

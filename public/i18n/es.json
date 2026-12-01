@@ -703,9 +703,14 @@
       "countedStock": "Stock físico contado",
       "difference": "Diferencia",
       "justification": "Justificación",
-      "confirm": "Guardar conciliación",
+      "confirm": "Confirmar conciliación",
       "traceabilityPrompt": "Compara el saldo del sistema con un nuevo conteo físico.",
-      "open": "Iniciar conciliación"
+      "open": "Iniciar conciliación",
+      "success": "Conciliación registrada. El stock se actualizó.",
+      "errors": {
+        "invalid": "El backend rechazó los datos: revisa el stock contado y la justificación (mínimo 10 caracteres).",
+        "notFound": "El producto o el almacén no existe o no tienes acceso a él."
+      }
     },
     "categories": {
       "NETWORKING": "Redes",
