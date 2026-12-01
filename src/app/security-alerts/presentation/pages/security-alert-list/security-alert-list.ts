@@ -7,6 +7,7 @@ import {
   signal
 } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { finalize } from 'rxjs';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -47,6 +48,8 @@ export class SecurityAlertList implements OnInit {
   protected readonly justification = signal('');
   protected readonly actionLoading = signal(false);
   protected readonly formError = signal<string | null>(null);
+  /** Confirmation shown after an alert is closed (translation key). */
+  protected readonly successMessage = signal<string | null>(null);
 
   protected readonly visibleAlerts = computed(() => {
     const term = this.search().trim().toLowerCase();
@@ -102,6 +105,7 @@ export class SecurityAlertList implements OnInit {
     this.activeAction.set({ alert, kind });
     this.justification.set('');
     this.formError.set(null);
+    this.successMessage.set(null);
   }
 
   protected closeAction(): void {
@@ -145,9 +149,33 @@ export class SecurityAlertList implements OnInit {
         next: () => {
           this.activeAction.set(null);
           this.justification.set('');
+          this.successMessage.set(action.kind === 'reconcile'
+            ? 'securityAlerts.success.reconcile'
+            : 'securityAlerts.success.falseAlarm');
           this.applyFilters();
         },
-        error: () => this.formError.set('securityAlerts.errors.action')
+        error: (error: unknown) => {
+          this.formError.set(this.actionErrorKey(error));
+          // 404/409: the alert changed or is no longer visible; refresh so the list shows its real state.
+          const status = error instanceof HttpErrorResponse ? error.status : -1;
+          if (status === 404 || status === 409) {
+            this.applyFilters();
+          }
+        }
       });
+  }
+
+  /** Message for each HTTP status of the close actions; only 403 is a permission problem. */
+  private actionErrorKey(error: unknown): string {
+    const status = error instanceof HttpErrorResponse ? error.status : -1;
+    switch (status) {
+      case 400: return 'securityAlerts.errors.invalid';
+      case 401:
+      case 403: return 'securityAlerts.errors.forbidden';
+      case 404: return 'securityAlerts.errors.notFound';
+      case 409: return 'securityAlerts.errors.alreadyResolved';
+      case 0: return 'securityAlerts.errors.unreachable';
+      default: return 'securityAlerts.errors.action';
+    }
   }
 }

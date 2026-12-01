@@ -937,7 +937,12 @@
     },
     "errors": {
       "load": "Could not load alerts. Check your connection and try again.",
-      "action": "The action could not be completed. Check your permissions and try again."
+      "action": "The action could not be completed. Check your permissions and try again.",
+      "notFound": "The alert no longer exists or is not in your warehouses. The list was refreshed.",
+      "alreadyResolved": "This alert was already closed by someone else. The list was refreshed.",
+      "forbidden": "You are not allowed to manage alerts.",
+      "invalid": "The data sent is not valid. Check the justification.",
+      "unreachable": "The server could not be reached. Try again."
     },
     "status": {
       "OPEN": "Open",
@@ -953,6 +958,10 @@
       "DISCREPANCY": "Discrepancy",
       "UNAUTHORIZED_ACCESS": "Unauthorized access",
       "NODE_DISCONNECTION": "Node disconnected"
+    },
+    "success": {
+      "reconcile": "Alert reconciled successfully.",
+      "falseAlarm": "Alert marked as a false alarm."
     }
   }
 }

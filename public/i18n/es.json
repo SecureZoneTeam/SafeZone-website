@@ -937,7 +937,12 @@
     },
     "errors": {
       "load": "No se pudieron cargar las alertas. Verifica tu conexión e inténtalo nuevamente.",
-      "action": "No se pudo completar la acción. Verifica tus permisos e inténtalo nuevamente."
+      "action": "No se pudo completar la acción. Verifica tus permisos e inténtalo nuevamente.",
+      "notFound": "La alerta ya no existe o no pertenece a tus almacenes. La lista se actualizó.",
+      "alreadyResolved": "Esta alerta ya fue cerrada por otra persona. La lista se actualizó.",
+      "forbidden": "No tienes permiso para gestionar alertas.",
+      "invalid": "Los datos enviados no son válidos. Revisa la justificación.",
+      "unreachable": "No se pudo conectar con el servidor. Inténtalo de nuevo."
     },
     "status": {
       "OPEN": "Abierta",
@@ -953,6 +958,10 @@
       "DISCREPANCY": "Discrepancia",
       "UNAUTHORIZED_ACCESS": "Acceso no autorizado",
       "NODE_DISCONNECTION": "Nodo desconectado"
+    },
+    "success": {
+      "reconcile": "Alerta conciliada correctamente.",
+      "falseAlarm": "Alerta marcada como falsa alarma."
     }
   }
 }

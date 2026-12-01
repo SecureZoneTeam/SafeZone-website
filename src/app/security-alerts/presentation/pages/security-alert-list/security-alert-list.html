@@ -70,6 +70,16 @@
         </div>
       }
 
+      @if (successMessage(); as message) {
+        <div class="alerts-success" role="status">
+          <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+          {{ message | translate }}
+          <button type="button" [attr.aria-label]="'securityAlerts.actions.cancel' | translate" (click)="successMessage.set(null)">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+      }
+
       @if (store.error()) {
         <div class="alerts-error" role="alert">
           {{ store.error() | translate }}
